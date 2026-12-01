@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Day يا Moktyy ❤️</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --red: #d62828;
+      --pink: #ff2a70;
+      --soft-pink: #fbc2eb;
+      --purple: #6a0572;
+      --ink: #380829;
+      --card: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      font-family: Outfit, Amiri, sans-serif;
+      background:
+        radial-gradient(circle at 50% 18%, #ffe3e3 0 10%, transparent 45%),
+        radial-gradient(circle at 85% 12%, #fbc2eb 0 15%, transparent 35%),
+        linear-gradient(135deg, #fff0f3, #ffccd5 50%, #fae0e4);
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    /* شاشة كلمة السر */
+    #passwordScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(135deg, #ffe0e9, #ffb3c1);
+    }
+
+    #passwordScreen h2 {
+      font-family: Amiri, serif;
+      font-size: 2rem;
+      color: var(--purple);
+    }
+
+    #passwordScreen input {
+      width: 100%;
+      max-width: 300px;
+      margin: 20px auto 0;
+      padding: 16px;
+      border: 2px solid var(--pink);
+      border-radius: 99px;
+      outline: none;
+      text-align: center;
+      font: inherit;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px rgba(255, 42, 112, 0.15);
+    }
+
+    #passwordScreen button,
+    .cta {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 300px;
+      padding: 16px 36px;
+      border-radius: 99px;
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      background: linear-gradient(110deg, var(--red), var(--pink));
+      box-shadow: 0 10px 25px rgba(214, 40, 40, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .cta:active {
+      transform: scale(0.96);
+    }
+
+    #wrongPass {
+      display: none;
+      margin-top: 14px;
+      color: #c1121f;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* شاشة العد التنازلي */
+    #countdownScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 25px;
+      background: linear-gradient(135deg, #4a0e17, #7209b7, #d62828);
+      padding: 20px;
+    }
+
+    .audio-notice-bar {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      text-align: center;
+      padding: 16px 20px;
+      border-radius: 99px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      animation: softPulse 2s infinite ease-in-out;
+    }
+
+    .timer-box {
+      background: rgba(255, 255, 255, 0.95);
+      border: 3px solid #ffb703;
+      padding: 20px 40px;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .timer {
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--red);
+      letter-spacing: 2px;
+      font-family: Outfit, sans-serif;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* الخلفية القلوب المتطايرة */
+    .decor {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .heart-bg {
+      position: absolute;
+      bottom: -60px;
+      font-size: var(--size);
+      color: var(--color);
+      animation: rise var(--time) linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      color: var(--purple);
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      padding: 6px 14px;
+      border-radius: 99px;
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--red);
+      box-shadow: 0 4px 12px rgba(214, 40, 40, 0.3);
+    }
+
+    .music-player {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: calc(100% - 36px);
+      max-width: 380px;
+      height: 48px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      direction: ltr;
+      border-radius: 999px;
+      color: #fff;
+      background: #2a081a;
+      box-shadow: 0 10px 25px rgba(42, 8, 26, 0.25);
+    }
+
+    .music-player button {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #fff;
+      background: var(--red);
+      font-size: 1rem;
+    }
+
+    .music-player span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      opacity: 0.9;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 130px);
+      padding: 20px 18px 30px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      max-width: 320px;
+    }
+
+    .cake {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      filter: drop-shadow(0 12px 20px rgba(214, 40, 40, 0.3));
+    }
+
+    .cake-wrap {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+      margin: 10px 0 15px;
+    }
+
+    .hero-title-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .hero h1 {
+      color: var(--red);
+      font-family: Amiri, serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-shadow: 2px 3px 0px #fff, 0 8px 15px rgba(112, 20, 179, 0.15);
+    }
+
+    .hero h1 span {
+      color: var(--purple);
+      font-weight: 700;
+      display: block;
+      margin-top: 6px;
+      font-size: 3.5rem;
+    }
+
+    .hero p.sub-text {
+      margin-top: 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      opacity: 0.95;
+      line-height: 1.5;
+    }
+
+    .message {
+      position: relative;
+      z-index: 1;
+      width: calc(100% - 32px);
+      max-width: 600px;
+      margin: 30px auto 50px;
+      padding: 28px 18px;
+      border: 2px solid #fff;
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: 0 20px 45px rgba(112, 20, 179, 0.12);
+      text-align: center;
+      scroll-margin-top: 70px;
+    }
+
+    .message h2 {
+      color: var(--purple);
+      font-family: Amiri, serif;
+      font-size: 2.2rem;
+    }
+
+    .envelope {
+      margin: 16px auto 8px;
+      font-size: 4.8rem;
+      transition: transform 0.3s;
+      filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+    }
+
+    .open .envelope {
+      transform: scale(1.1) rotate(-8deg);
+    }
+
+    .hint {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--red);
+    }
+
+    .letter {
+      display: none;
+      width: 100%;
+      margin: 20px auto 0;
+      padding: 20px 16px;
+      border: 2px dashed var(--red);
+      border-radius: 20px;
+      background: #fffaf1;
+      font-family: Amiri, serif;
+      font-size: 1.35rem;
+      line-height: 1.9;
+      text-align: right;
+      box-shadow: inset 0 0 15px rgba(255, 42, 112, 0.1);
+      white-space: pre-wrap;
+    }
+
+    .open .letter {
+      display: block;
+      animation: show 0.55s ease;
+    }
+
+    @keyframes show {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 24px 15px;
+      border-top: 4px solid var(--red);
+      color: #fff;
+      background: var(--ink);
+      text-align: center;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      z-index: 10;
+      pointer-events: none;
+      animation: fall 2.6s linear forwards;
+      font-size: 1.5rem;
+    }
+
+    /* زر الأمنية */
+    .wish-floating-wrapper {
+      position: fixed;
+      left: 16px;
+      bottom: 20px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      animation: floatWrapper 2.4s ease-in-out infinite;
+    }
+
+    .floating-label {
+      background: var(--purple);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      white-space: nowrap;
+      margin-bottom: 6px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 15px rgba(112, 20, 179, 0.35);
+    }
+
+    .wish-fab {
+      width: 60px;
+      height: 60px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, var(--red), var(--pink));
+      box-shadow: 0 8px 22px rgba(112, 20, 179, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes floatWrapper {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .wish-modal,
+    .admin-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: none;
+      place-items: center;
+      padding: 16px;
+      background: rgba(56, 8, 41, 0.65);
+      backdrop-filter: blur(4px);
+    }
+
+    .admin-modal {
+      z-index: 40;
+      background: rgba(35, 12, 42, 0.85);
+    }
+
+    .wish-modal.show,
+    .admin-modal.show {
+      display: grid;
+    }
+
+    .wish-box,
+    .admin-box {
+      width: 100%;
+      max-width: 400px;
+      padding: 24px 18px;
+      border-radius: 24px;
+      background: #fffaf1;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+
+    .admin-box {
+      max-width: 500px;
+      max-height: 82vh;
+      overflow: auto;
+      text-align: right;
+    }
+
+    .wish-box h2,
+    .admin-box h2 {
+      color: var(--purple);
+      font-family: Amiri, serif;
+      font-size: 1.9rem;
+      text-align: center;
+    }
+
+    .wish-box textarea,
+    .admin-box input {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid #efb2c7;
+      border-radius: 14px;
+      outline-color: var(--red);
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    .wish-box textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .wish-actions,
+    .admin-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .wish-actions button,
+    .admin-actions button {
+      flex: 1;
+      padding: 13px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .wish-submit {
+      color: #fff;
+      background: var(--red);
+    }
+
+    .admin-main {
+      color: #fff;
+      background: var(--purple);
+    }
+
+    .wish-cancel,
+    .admin-close {
+      color: var(--ink);
+      background: #f1dce5;
+    }
+
+    #wishStatus,
+    #adminStatus {
+      min-height: 20px;
+      margin-top: 12px;
+      color: var(--purple);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .admin-list {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .wish-item {
+      padding: 12px;
+      border: 1px solid #f0c7d6;
+      border-radius: 12px;
+      background: #fff;
+      font-size: 1rem;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate(var(--x), 105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="passwordScreen">
+    <div>
+      <div style="font-size:4.5rem">💖</div>
+      <h2>ادخلي كلمة السر</h2>
+      <input id="passwordInput" type="password" placeholder="كلمة السر" onkeydown="if(event.key==='Enter')checkPassword()">
+      <br>
+      <button onclick="checkPassword()">دخول لمفاجأة  ✨</button>
+      <p id="wrongPass">كلمة السر خاطئة!</p>
+    </div>
+  </div>
+
+  <div id="countdownScreen">
+    <div class="audio-notice-bar">
+      <span class="icon">🔊</span> خلي صوت الموبايل عالي!
+    </div>
+
+    <div class="timer-box">
+      <div class="timer" id="timer">00:10</div>
+    </div>
+  </div>
+
+  <div class="decor" id="decor"></div>
+
+  <header>
+    <div class="logo">I love you ya moketyy ✨</div>
+    <div class="badge" id="daysCounter">بحبك اويي</div>
+  </header>
+
+  <div class="music-player">
+    <button id="musicButton" onclick="toggleMusic()" aria-label="تشغيل الموسيقى">▶</button>
+    <span>♪SPECIAL MUSIC ♪</span>
+    <audio id="bgMusic" loop preload="auto">
+      <source src="https://files.catbox.moe/5rurxl.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">في يوم زي دا .. حبيت اني افكرك بأنكِ أجمل حاجه في حياتي </p>
+
+      <div class="cake-wrap" id="cakeWrap" onclick="burst()" role="button" tabindex="0" aria-label="احتفال">
+        <img class="cake" src="https://files.catbox.moe/2hkoqp.jpg" alt="صورة الفالنتين">
+      </div>
+
+      <div class="hero-title-box">
+        <h1>كل يوم وأنتى كل حياتي و دنيتى<br><span>يا Moktyy 👸🏻💖</span></h1>
+        <p class="sub-text">كل ثانية معاكى هي احلا حاجه في حياتي ✨</p>
+      </div>
+
+      <button class="cta" onclick="showMessage()">افتحي الرسالة 💌</button>
+    </section>
+
+    <section class="message" id="message">
+      <h2>رسالة لكِ</h2>
+
+      <div onclick="openLetter()" style="cursor:pointer">
+        <div class="envelope" id="envelope">💌</div>
+        <p class="hint" id="hint">اضغطي على الرسالة لفتحها</p>
+      </div>
+
+      <div class="letter" id="letterText"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p style="font-size:1.3rem;font-weight:700">💕👸🏻 M</p>
+    <p ondblclick="openAdmin()" style="margin-top:8px;opacity:.8;font-size:.9rem;cursor:pointer">Made For Moka — 2026</p>
+  </footer>
+
+  <div class="wish-floating-wrapper" onclick="openWishModal()">
+    <div class="floating-label">اكتبي أمنيتك ✨</div>
+    <button class="wish-fab" aria-label="اكتبي أمنيتك">💖</button>
+  </div>
+
+  <div class="wish-modal" id="wishModal" onclick="if(event.target===this)closeWishModal()">
+    <div class="wish-box">
+      <h2>اكتبي أمنيتك ✨</h2>
+      <p style="font-size: 1rem;margin-top:6px;">اكتبي أمنية لقلبك 💖</p>
+      <input id="wishName" type="hidden" value="Mokety">
+      <textarea id="wishText" maxlength="500" placeholder="اكتبي أمنيتك هنا…"></textarea>
+      <div class="wish-actions">
+        <button class="wish-submit" id="wishSubmit">إرسال الأمنية 💌</button>
+        <button class="wish-cancel" onclick="closeWishModal()">إلغاء</button>
+      </div>
+      <p id="wishStatus"></p>
+    </div>
+  </div>
+
+  <div class="admin-modal" id="adminModal" onclick="if(event.target===this)closeAdmin()">
+    <div class="admin-box">
+      <h2>🔐 لوحة صانع الموقع</h2>
+      <p style="text-align:center;margin-top:6px;opacity:.75;font-size:0.9rem;">سجل دخول بحساب الإدارة لعرض الأمنيات.</p>
+      
+      <input id="adminEmail" type="email" placeholder="إيميل" onkeydown="if(event.key==='Enter')loadWishes()">
+      <input id="adminPassword" type="password" placeholder="كلمة مرور" onkeydown="if(event.key==='Enter')loadWishes()">
+
+      <div class="admin-actions">
+        <button class="admin-main" onclick="loadWishes()">عرض الأمنيات</button>
+        <button class="admin-close" onclick="closeAdmin()">إغلاق</button>
+      </div>
+      <p id="adminStatus"></p>
+      <div class="admin-list" id="adminList"></div>
+    </div>
+  </div>
+
+  <script>
+    const hearts = ['❤️', '💖', '💕', '💗', '💓', '🌹'];
+    const heartColors = ['#d62828', '#ff2a70', '#ff758f', '#ffb3c1'];
+    const decor = document.getElementById('decor');
+
+    // إنشاء القلوب المتطايرة في الخلفية
+    for(let i = 0; i < 16; i++) {
+      const h = document.createElement('span');
+      h.className = 'heart-bg';
+      h.textContent = hearts[i % hearts.length];
+      h.style.left = `${i * 6 + Math.random() * 5}%`;
+      h.style.setProperty('--size', `${1.2 + Math.random() * 1.5}rem`);
+      h.style.setProperty('--color', heartColors[i % heartColors.length]);
+      h.style.setProperty('--time', `${8 + Math.random() * 7}s`);
+      h.style.animationDelay = `${-Math.random() * 10}s`;
+      decor.append(h);
+    }
+
+    function burst() {
+      for(let i = 0; i < 60; i++) {
+        const c = document.createElement('span');
+        c.className = 'confetti';
+        c.textContent = hearts[i % hearts.length];
+        c.style.left = `${40 + Math.random() * 20}vw`;
+        c.style.setProperty('--x', `${(Math.random() - .5) * 100}vw`);
+        c.style.animationDelay = `${Math.random() * .25}s`;
+        document.body.append(c);
+        setTimeout(() => c.remove(), 3000);
+      }
+    }
+
+    function showMessage() {
+      document.getElementById('message').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      burst();
+    }
+
+    const fullMessage = `بصى بقا انا اسف علي اي حاجه حصلت وحشه ليكي بسببي
+
+سواء بقا تركيب محاليل او اذي نفسي ليكي وربنا يعلم لما بحس اني عملت حاجه زي دي انا ببقا عامل ازاي
+بقالنا 65 يوم مع بعض عارف انك شوفتي فيهم مني الوحش اكتر من الحلو بس ولله اي حاجه وحشه عمري ما ببقا قاصد انها تحصل
+عارف كمان معظم الوقت ببقا رخم في حوار اللبس والطرحه بس برجع واقولك انا ولد وعارف الولاد بتعمل اي وبتبص ازاي
+انا بحبك اووي وبخاف عليكي اووي..بخاف عليكي اكتر من نفسي مش ببقا عاوز حد يبص بصه وحشه ببقا نفسي اي حد يبصلك امسكه افشخه بس للاسف دلوقتي مش هعرف
+علشانك انتى مش علشاني علشان محدش يجيب سيرتك او غيره انا بحبك اووي و واثق فيكي ثقة زي ما بيقولوا كدا ثقة عمياء 
+لاني عارف انا مختار مين..مختار اجمل واحن حد في الكون دا حد مختار ام لعيالي عمري ما بعرف ابصلك بصه وحشه
+لاني بجد شايفك كل حاجه حلوه شايفك بنتي وامي ومراتي وكل حاجه حلوه ليا
+مستني اليوم اللي هشوفك فيه مش مبينه حاجه لا رقبتك ولا ايديك ولا شعرك بجد اليوم دامستنيه بفارغ الصبر
+هقولك الصراحه زي ما بتكلم بيها من سعتها بصي يموكا انا ببقا مدايق مووت من اي حاجه بتبان بس مش ببينلك علشان مش بحب ازعلك
+ولا بحب تشوفني متحكم اووي او بنكد ولله يبنتي بجي علي نفسي وبسكت علشان بس مزعلكيش وعلشان انتي فعلا ببتغيري علشاني انا
+دي لوحدها عندي بالدنيا كلها مستني اليوم دا اووي يموكا وولله في الاول وانتي نازله مش هتبقي متقبله شكلك بس انزلي وانتي كدا وشوفي رد فعلي
+شوفني هبقا مببسوط ازاي بيكي هتشوفي راي صحابك ان دا احسن بكتير وانك قمر بالحاجب الكامل اللي مش مبين حاجه
+لما كنت بقابلك كنت بقولك متحطيش اي حاجه وكنتي بتحطي علشان انتي هبله ولله يبنتي انا بحبك بطبعيتك بحب فيكي ملامحك بحب فيكي  كل حاجه
+عاوزك تعدلي حجابك دا يموكا ونبي علشان مش بتبقي حاسه بيا واي حد بيبص ببقا عاوز اقولهم دي حجاتي انا محدش يبص 
+بغيررررررر عليكي اويي ومبعرفش اعيش يوم من غير ما اشوفك او اسمع صوتك
+في كل يوم بيمر، بتتأكدلي إن وجودك هو أحلى رزق ربنا رزقني بيه.
+معدنك الغالي وحنيتك عليا وقلبك الأبيض الصافي هم الحجة الحلوة اللي بتنور أيامي علطول.
+عاوز اقولك انك أقرب حد لقلبي، وانك أنتِ الحب والسعادة والأمان.
+ويارب في كل الأيام الجاية إن ضحكتك ما تفارقش وشك، وأن أكون دائماً سبب في فرحتك زي ما أنتِ سبب سعادتي.
+بحبك اووي ولله ومش عاوزك تزعلي مني في يوم واسف علي اي حاجه وحشه تاني وربنا يبعد عننا اي ناس وحشه او عين بتحسدنا 
+
+اي حاجه بتحصل بينا بفضل فاتح صورة ايدينا علشان بجدد بتحسسني قد اي احنا متمسكين ببعض معاها اي حصل 
+بحبك اووي وربنا يخليكي ليا لكل ما ليا
+
+دُمتِ لي شيئاً جميلاً لا ينتهي، وربنا ما يحرمني منك أبداً وعقبال العمر كله وإحنا سوا.
+
+بحبككككككككككككك ي Moktyyyyy
+
+— Youssef 💖`;
+
+    let typingTimer = null;
+
+    function openLetter() {
+      const message = document.querySelector('.message');
+      const letterContainer = document.getElementById('letterText');
+      const isOpen = message.classList.toggle('open');
+      document.getElementById('envelope').textContent = isOpen ? '💌' : '🎁';
+      document.getElementById('hint').textContent = isOpen ? 'اقرئيها بقلبك…' : 'اضغطي على الهدايا لفتح رسالتك';
+      
+      if(isOpen) {
+        burst();
+        letterContainer.textContent = '';
+        let index = 0;
+        clearInterval(typingTimer);
+        typingTimer = setInterval(() => {
+          if (index < fullMessage.length) {
+            letterContainer.textContent += fullMessage.charAt(index);
+            index++;
+          } else {
+            clearInterval(typingTimer);
+          }
+        }, 45);
+      } else {
+        clearInterval(typingTimer);
+        letterContainer.textContent = '';
+      }
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      const button = document.getElementById('musicButton');
+      if(music.paused) {
+        music.play().then(() => { button.textContent = '❚❚'; }).catch(() => {});
+      } else {
+        music.pause();
+        button.textContent = '▶';
+      }
+    }
+
+    function startMusic() {
+      const music = document.getElementById('bgMusic');
+      music.play().then(() => {
+        document.getElementById('musicButton').textContent = '❚❚';
+      }).catch((e) => {
+        console.log("Audio autoplay prevented:", e);
+      });
+    }
+
+    function startCountdown() {
+      let timeInSeconds = 10;
+      const screen = document.getElementById('countdownScreen');
+      const timerElement = document.getElementById('timer');
+      screen.style.display = 'flex';
+
+      const countdown = setInterval(() => {
+        const minutes = Math.floor(timeInSeconds / 60);
+        const seconds = timeInSeconds % 60;
+
+        const formattedMinutes = String(minutes).padStart(2, '0');
+        const formattedSeconds = String(seconds).padStart(2, '0');
+
+        timerElement.textContent = `${formattedMinutes}:${formattedSeconds}`;
+
+        if (timeInSeconds <= 0) {
+          clearInterval(countdown);
+          screen.style.display = 'none';
+          startMusic();
+          burst();
+        } else {
+          timeInSeconds--;
+        }
+      }, 1000);
+    }
+
+    function checkPassword() {
+      if(document.getElementById('passwordInput').value === '1122026') {
+        const music = document.getElementById('bgMusic');
+        music.play().then(() => {
+          music.pause();
+          music.currentTime = 0;
+        }).catch(() => {});
+
+        document.getElementById('passwordScreen').style.display = 'none';
+        startCountdown();
+      } else {
+        document.getElementById('wrongPass').style.display = 'block';
+      }
+    }
+
+    const days = Math.floor((Date.now() - new Date('2026-09-28')) / 86400000);
+    document.getElementById('daysCounter').textContent = `نعرف بعض من ${days} يوم ❤️`;
+
+    function openWishModal() {
+      document.getElementById('wishModal').classList.add('show');
+    }
+
+    function closeWishModal() {
+      document.getElementById('wishModal').classList.remove('show');
+      document.getElementById('wishStatus').textContent = '';
+    }
+
+    function openAdmin() {
+      document.getElementById('adminModal').classList.add('show');
+      document.getElementById('adminEmail').focus();
+    }
+
+    function closeAdmin() {
+      document.getElementById('adminModal').classList.remove('show');
+      document.getElementById('adminStatus').textContent = '';
+      document.getElementById('adminList').innerHTML = '';
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getFirestore, collection, addDoc, getDocs, orderBy, query, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+    import { getAuth, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBi4Rk-iUAz_hd8J-g6YABZDO1hgxPY1qs",
+      authDomain: "birth-16bd4.firebaseapp.com",
+      projectId: "birth-16bd4",
+      storageBucket: "birth-16bd4.firebasestorage.app",
+      messagingSenderId: "586702196338",
+      appId: "1:586702196338:web:f68bb5e96ef0e075c83ceb"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const status = document.getElementById('wishStatus');
+    const submit = document.getElementById('wishSubmit');
+
+    submit.addEventListener('click', async () => {
+      const text = document.getElementById('wishText').value.trim();
+
+      if(!text) {
+        status.textContent = 'اكتبي الأمنية أولًا.';
+        return;
+      }
+
+      submit.disabled = true;
+      status.textContent = 'جاري إرسال الأمنية…';
+
+      try {
+        await addDoc(collection(db, 'wishes'), {
+          name: 'Nour',
+          text: text,
+          createdAt: serverTimestamp()
+        });
+
+        document.getElementById('wishText').value = '';
+        status.textContent = 'تم إرسال أمنيتك 💖';
+        burst();
+
+        setTimeout(() => { closeWishModal(); }, 1300);
+      } catch(error) {
+        console.error('Firebase Error:', error);
+        status.textContent = 'تعذر الإرسال. راجعي إعدادات Firebase وقواعد Firestore.';
+      }
+      submit.disabled = false;
+    });
+
+    window.loadWishes = async function() {
+      const email = document.getElementById('adminEmail').value.trim();
+      const password = document.getElementById('adminPassword').value;
+      const list = document.getElementById('adminList');
+      const adminStatus = document.getElementById('adminStatus');
+
+      if(!email || !password) {
+        adminStatus.style.color = '#c1121f';
+        adminStatus.textContent = 'اكتب الإيميل وكلمة المرور أولًا.';
+        return;
+      }
+
+      list.innerHTML = '';
+      adminStatus.style.color = 'var(--purple)';
+      adminStatus.textContent = 'جاري تسجيل الدخول…';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        adminStatus.textContent = 'جاري تحميل الأمنيات…';
+
+        const q = query(collection(db, 'wishes'), orderBy('createdAt', 'desc'));
+        const snap = await getDocs(q);
+
+        if(snap.empty) {
+          list.innerHTML = `<div class="wish-item">لسه مفيش أمنيات متسجلة 💫</div>`;
+        } else {
+          snap.forEach(doc => {
+            const w = doc.data();
+            const item = document.createElement('div');
+            item.className = 'wish-item';
+
+            const title = document.createElement('strong');
+            title.textContent = '💖 ' + (w.name || 'Nour');
+
+            const wish = document.createElement('div');
+            wish.style.marginTop = '7px';
+            wish.textContent = w.text || '';
+
+            const date = document.createElement('small');
+            date.style.display = 'block';
+            date.style.marginTop = '8px';
+            
+            if(w.createdAt && w.createdAt.toDate) {
+              date.textContent = w.createdAt.toDate().toLocaleString('ar-EG');
+            } else {
+              date.textContent = 'وقت الإرسال غير متاح';
+            }
+
+            item.append(title, wish, date);
+            list.append(item);
+          });
+        }
+
+        adminStatus.style.color = 'var(--purple)';
+        adminStatus.textContent = `تم العثور على ${snap.size} أمنية 💫`;
+
+      } catch(error) {
+        console.error('Firebase Error:', error);
+        adminStatus.style.color = '#c1121f';
+
+        if(error.code === 'auth/invalid-credential' || error.code === 'auth/wrong-password' || error.code === 'auth/user-not-found') {
+          adminStatus.textContent = 'الإيميل أو كلمة المرور غير صحيحة.';
+        } else {
+          adminStatus.textContent = 'مش قادر أجيب الأمنيات. راجع إعدادات Firebase وقواعد Firestore.';
+        }
+      }
+    };
+
+    window.closeAdminFirebase = async function() {
+      try {
+        await signOut(auth);
+      } catch(error) {
+        console.error(error);
+      }
+    };
+  </script>
+</body>
+</html>
